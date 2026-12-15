@@ -1,0 +1,57 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "8.8.4.4"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/ip_intel": {
+      "country": {
+        "name": "United States"
+      },
+      "asn": {
+        "number": 15169,
+        "org": "Google LLC"
+      },
+      "privacy": {
+        "is_vpn": false,
+        "is_proxy": false,
+        "is_hosting": true
+      },
+      "cost": 50
+    },
+    "/rest/reverse_ip": {
+      "domains": [
+        "a.example.com",
+        "b.example.com"
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "국가": "United States",
+    "호스팅": "Y",
+    "동일 IP 도메인 수": 2
+  },
+  "expectedRows": [
+    {
+      "입력값": "8.8.4.4",
+      "국가": "United States",
+      "조직": "Google LLC",
+      "VPN": "N",
+      "중계접속": "N",
+      "호스팅": "Y",
+      "동일 IP 도메인 수": 2,
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/ip_intel",
+    "/rest/reverse_ip"
+  ],
+  "expectedFirstParams": {
+    "ip": "8.8.4.4"
+  }
+}

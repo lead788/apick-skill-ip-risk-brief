@@ -1,0 +1,90 @@
+{
+  "id": "apick-skill-ip-risk-brief",
+  "bin": "skill-ip-risk-brief",
+  "title": "IP 위험도 브리프 스킬",
+  "description": "IP 의 국가·ASN·VPN/중계접속 여부와 같은 IP 를 쓰는 도메인 수를 묶어 위험도를 요약합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "ip"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "ip",
+      "endpoint": "/rest/ip_intel",
+      "params": {
+        "ip": "{input}"
+      }
+    },
+    {
+      "id": "rev",
+      "endpoint": "/rest/reverse_ip",
+      "params": {
+        "ip": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "국가",
+      "path": [
+        "country.name"
+      ],
+      "step": "ip"
+    },
+    {
+      "name": "조직",
+      "path": [
+        "asn.org"
+      ],
+      "step": "ip"
+    },
+    {
+      "name": "VPN",
+      "path": [
+        "privacy.is_vpn"
+      ],
+      "step": "ip",
+      "fmt": "yn"
+    },
+    {
+      "name": "중계접속",
+      "path": [
+        "privacy.is_proxy"
+      ],
+      "step": "ip",
+      "fmt": "yn"
+    },
+    {
+      "name": "호스팅",
+      "path": [
+        "privacy.is_hosting"
+      ],
+      "step": "ip",
+      "fmt": "yn"
+    },
+    {
+      "name": "동일 IP 도메인 수",
+      "path": [
+        "domains",
+        "result",
+        "count"
+      ],
+      "step": "rev",
+      "fmt": "count"
+    }
+  ],
+  "flags": [
+    {
+      "label": "익명화 의심",
+      "when": [
+        {
+          "col": "VPN",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ]
+}
